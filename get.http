@@ -1,0 +1,26 @@
+GET http://localhost:6666/todos-filmes
+###
+
+POST http://localhost:6666/cadastrar-filme
+Content-Type: application/json
+
+{
+    "titulo": "Obsessão",
+    "genero": "Terror",
+    "duracao": 109,
+    "classificacao": "16"
+}
+###
+
+PUT http://localhost:6666/atualizar-filme/1
+Content-Type: application/json
+
+{
+    "titulo": "Homem-Aranha: Um Novo Dia",
+    "genero": "Ação",
+    "duracao": 145,
+    "classificacao": "12"
+}
+###
+
+DELETE http://localhost:6666/apagar-filme/1
