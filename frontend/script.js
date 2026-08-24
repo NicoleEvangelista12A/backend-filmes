@@ -1,6 +1,6 @@
 async function buscarFilmes() {
    
-    const resposta = await fetch("http://localhost:3000/all-movies") 
+    const resposta = await fetch("https://backend-filmess.vercel.app/todos-filmes") 
     const filmes = await resposta.json() 
     const sectionFilmes = document.querySelector(".filmes")
 
@@ -8,9 +8,9 @@ async function buscarFilmes() {
         sectionFilmes.innerHTML += `    
                  <div>
                      <h2>${filme.title}</h2>
-                        <p><strong>Gênero:</strong> ${filme.gender}</p>
+                        <p><strong>Gênero:</strong> ${filme.genre}</p>
                         <p><strong>Duração:</strong> ${filme.duration} minutos</p>
-                        <p><strong>Classificação indicativa:</strong> ${filme.ageLimit > 0 ? filme.ageLimit + ' anos' : 'Livre'}</p>
+                        <p><strong>Classificação indicativa:</strong> ${filme.age_rating > 0 ? filme.age_rating + ' anos' : 'Livre'}</p>
                  </div>
              `
     })

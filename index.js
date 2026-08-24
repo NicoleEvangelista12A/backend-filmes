@@ -1,9 +1,12 @@
 import express from "express"
 import mysql2 from "mysql2"
+import cors from "cors"
+
 
 const app = express()
 
 app.use(express.json())
+app.use(cors())
 
 app.get("/todos-filmes", (request, response) => {
     const selectCommand = "SELECT * FROM filmes_MyriaVitoriaNicoleBarros"
@@ -18,10 +21,10 @@ app.get("/todos-filmes", (request, response) => {
     })
 })
 
-app.post("/cadastrar-filme", (request, response) => {
+app.post("/cadastrar-filmes", (request, response) => {
     const { titulo, genero, duracao, classificacao } = request.body
 
-    const insertCommand = "INSERT INTO filmes_MyriaVitoriaNicoleBarros (title, genre, duracion, classification) VALUES (?, ?, ?, ?)"
+    const insertCommand = "INSERT INTO filmes_MyriaVitoriaNicoleBarros (title, genre, duration, age_rating) VALUES (?, ?, ?, ?)"
 
     sql.query(insertCommand, [titulo, genero, duracao, classificacao], (error) => {
         if(error){
@@ -35,11 +38,11 @@ app.post("/cadastrar-filme", (request, response) => {
     })
 })
 
-app.put("/atualizar-filme/:id", (request, response) => {
+app.put("/atualizar-filmes/:id", (request, response) => {
     const { id } = request.params
     const { titulo, genero, duracao, classificacao } = request.body
 
-    const updateCommand = "UPDATE filmes_MyriaVitoriaNicoleBarros SET title = ?, genre = ?, duracion = ?, classificacion = ? WHERE id = ?"
+    const updateCommand = "UPDATE filmes_MyriaVitoriaNicoleBarros SET title = ?, genre = ?, duration = ?, age_rating = ? WHERE id = ?"
    
     sql.query(updateCommand, [titulo, genero, duracao, classificacao, id], (error) => {
         if (error) {
@@ -69,8 +72,8 @@ app.delete("/apagar-filme/:id", (request, response) => {
     })
 })
 
-app.listen(6666, () => {
-    console.log("Servidor rodando na porta 6666")
+app.listen(3000, () => {
+    console.log("Servidor rodando na porta 3000")
 })
 
 const sql = mysql2.createPool({
