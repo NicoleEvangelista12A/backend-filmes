@@ -1,16 +1,70 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Frontend Filmes</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        .view-section { display: none; }
+        .view-section.active { display: block; }
+    </style>
 </head>
 <body>
-    <div id="page">
-        <h1>Lista de Filmes_MyriaVitoriaNicoleBarros</h1>
+    <div class="container">
+        <section id="secao-lista" class="view-section active">
+            <h1>Lista de Filmes_MyriaVitoriaNicoleBarros</h1>
+            <div class="nav-buttons" style="margin-bottom: 20px;">
+                <button onclick="mudarSecao('secao-cadastro')">+ Cadastrar Novo Filme</button>
+            </div>
+            <div class="filmes grid-filmes"></div>
+        </section>
 
-        <section class="filmes"></section>
+        <section id="secao-cadastro" class="view-section">
+            <h2>Cadastrar Novo Filme</h2>
+            <form id="form-cadastrar">
+                <label for="titulo">Título do Filme:</label>
+                <input type="text" id="titulo" required placeholder="Ex: Interestelar">
+
+                <label for="genero">Género:</label>
+                <input type="text" id="genero" required placeholder="Ex: Ficção Científica">
+
+                <label for="duracao">Duração (minutos):</label>
+                <input type="number" id="duracao" required placeholder="Ex: 143">
+
+                <label for="classificacao">Classificação indicativa:</label>
+                <input type="number" id="classificacao" required placeholder="Ex: 12">
+
+                <div style="display: flex; gap: 10px; margin-top: 10px;">
+                    <button type="submit">Salvar Filme</button>
+                    <button type="button" class="btn-secondary" onclick="mudarSecao('secao-lista')">Voltar</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="secao-editar" class="view-section">
+            <h2>Editar Filme</h2>
+            <form id="form-editar">
+                <input type="hidden" id="edit-id">
+                
+                <label for="edit-titulo">Título do Filme:</label>
+                <input type="text" id="edit-titulo" required>
+
+                <label for="edit-genero">Género:</label>
+                <input type="text" id="edit-genero" required>
+
+                <label for="edit-duracao">Duração (minutos):</label>
+                <input type="number" id="edit-duracao" required>
+
+                <label for="edit-classificacao">Classificação indicativa:</label>
+                <input type="number" id="edit-classificacao" required>
+
+                <div style="display: flex; gap: 10px; margin-top: 10px;">
+                    <button type="submit">Atualizar Filme</button>
+                    <button type="button" class="btn-secondary" onclick="mudarSecao('secao-lista')">Cancelar</button>
+                </div>
+            </form>
+        </section>
     </div>
 
     <script src="script.js"></script>

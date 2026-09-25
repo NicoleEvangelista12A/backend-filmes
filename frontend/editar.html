@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Filme</title>
+    <link rel="stylesheet" href="editar.css">
+</head>
+<body>
+    <h1>Editar Filme</h1>
+    
+    <form id="form-editar">
+        <div>
+            <label for="titulo">Título:</label>
+            <input type="text" id="titulo" required>
+        </div>
+        <div>
+            <label for="genero">Gênero:</label>
+            <input type="text" id="genero" required>
+        </div>
+        <div>
+            <label for="duracao">Duração (minutos):</label>
+            <input type="number" id="duracao" required>
+        </div>
+        <div>
+            <label for="classificacao">Classificação indicativa:</label>
+            <input type="number" id="classificacao" required>
+        </div>
+        <button type="submit">Salvar Alterações</button>
+    </form>
+
+    <br>
+    <a href="index.html">Voltar para a lista</a>
+
+    <script src="editar.js"></script>
+</body>
+</html>
